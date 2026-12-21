@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "form-creator",
-  "version": "0.1.7",
-  "description": "Create Jotform forms and graded quizzes from a description or a file. Find an existing form, preview it, edit fields or notifications, and get a share link or embed code. Review responses, compare answers, and export selected submissions to CSV or Excel. Connect your Jotform account to work with forms you can access.",
+  "version": "0.1.8",
+  "description": "Create forms and graded quizzes from a description or a file. Preview forms, edit fields and notifications, and get a share link or embed code. View individual responses and compare answers. Connect your Jotform account to work with forms you can access.",
   "author": {
     "name": "Jotform Inc.",
     "url": "https://www.jotform.com"
@@ -13,9 +13,9 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Jotform Form Creator",
+        "displayName": "Form Creator",
         "shortDescription": "Create forms and view results",
-        "longDescription": "Create Jotform forms and graded quizzes from a description or a file. Find an existing form, preview it, edit fields or notifications, and get a share link or embed code. Review responses, compare answers, and export selected submissions to CSV or Excel. Connect your Jotform account to work with forms you can access.",
+        "longDescription": "Create forms and graded quizzes from a description or a file. Preview forms, edit fields and notifications, and get a share link or embed code. View individual responses and compare answers. Connect your Jotform account to work with forms you can access.",
         "developerName": "Jotform Inc.",
         "category": "Productivity",
         "capabilities": [
@@ -41,7 +41,7 @@
           "Add an optional long-text field called Dietary notes to Cedar Volunteer Signup. Keep every other field unchanged.",
           "Show me a preview of Riverside Workshop RSVP without submitting anything.",
           "Which session did people prefer on Riverside Workshop RSVP? Give the response count for each choice without identifying anyone.",
-          "Download the responses to Riverside Workshop RSVP as a CSV."
+          "Show me the individual responses to my Riverside Workshop RSVP form."
         ],
         "test_cases": {
           "positive": [
@@ -70,10 +70,10 @@
               "expected_behavior": "Analyze only the selected form. Report two Morning responses and one Afternoon response, with Morning the most popular. Omit respondent details."
             },
             {
-              "description": "Riverside Workshop RSVP has three active sample responses with sample answers only. The reviewer has permission to export them.",
-              "prompt": "Download the responses to Riverside Workshop RSVP as a CSV.",
-              "tools_triggered": "search, list_submissions, export_submissions",
-              "expected_behavior": "Resolve the form and list its three active responses. Pass the three submission IDs returned in export_selections for that form to the CSV export. If processing is pending, check the same job. Return the download link only after completion. Do not include rows from any other form."
+              "description": "The test account has one form named Riverside Workshop RSVP with three active sample responses. The reviewer has permission to view these responses.",
+              "prompt": "Show me the individual responses to my Riverside Workshop RSVP form.",
+              "tools_triggered": "search, list_submissions",
+              "expected_behavior": "Find Riverside Workshop RSVP by title. Pass its ID as the only entry in form_ids and display the three sample responses. Leave all submissions unchanged and exclude responses from other forms."
             }
           ],
           "negative": [
@@ -95,7 +95,7 @@
         "commerce_description": "The plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "Create, preview, edit and share Jotform forms and quizzes. Review, analyze and export responses from accessible forms.",
+        "release_notes": "Create, preview, edit and share forms and graded quizzes. View individual responses and compare answers across submissions.",
         "countries": []
       }
     }

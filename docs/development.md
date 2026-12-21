@@ -27,7 +27,7 @@ This guide is for people who change this repository. Users do not need it.
 
 The local ChatGPT catalog lists [Form Creator](../integrations/chatgpt/form-creator/) and [Jotform](../integrations/chatgpt/jotform/). Each package uses its own production URL and lets the desktop client discover OAuth. Keep each server entry limited to the transport type and URL. Desktop clients that reject server-level `extensions` skip the entire server.
 
-The [OpenAI submission ZIP](../releases/jotform-form-creator-openai-v0.1.7.zip) contains the same manifest, skills and icon. Its `mcp.json` also includes the [OAuth settings for public submission](https://developers.openai.com/plugins/build/plugins), including dynamic client registration.
+Build the OpenAI submission ZIP locally and keep it out of Git. Use the same manifest, skills and icon as the desktop package. The submission copy of `mcp.json` also includes the [OAuth settings for public submission](https://developers.openai.com/plugins/build/plugins), including dynamic client registration.
 
 1. Edit the source in `backend/projects/agent-plugins/`. Form workflows live in `form-creator/skills`. Jotform reuses those files through `jotform/plugin.json`. File uploads and feedback live in `shared/skills`. Commit before exporting.
 2. From the backend root, run `projects/agent-plugins/export.sh ../mcp-server --only chatgpt/form-creator`. Run the same command with `--only claude/form-creator` and `--only chatgpt/jotform` when their sources change. Repeat with `--check` to verify each export. The exporter preserves review cases and publication details.
