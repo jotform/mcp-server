@@ -1,12 +1,14 @@
 {
   "name": "jotform-plugins",
   "description": "Jotform plugins for forms, signing documents, and apps.",
-  "owner": { "name": "Jotform Inc." },
+  "owner": {
+    "name": "Jotform Inc."
+  },
   "plugins": [
     {
       "name": "form-creator",
       "source": "./integrations/claude/form-creator",
-      "description": "Build surveys, registration and RSVP forms, and feedback forms. Preview forms and analyze responses."
+      "description": "Create Jotform forms and graded quizzes from a description or a file. Find an existing form, preview it, edit fields or notifications, and get a share link or embed code. Review responses, compare answers, and export selected submissions to CSV or Excel. Connect your Jotform account to work with forms you can access."
     },
     {
       "name": "jotform-sign",
