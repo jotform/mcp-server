@@ -1,7 +1,7 @@
 {
   "name": "form-creator",
   "displayName": "Form Creator",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Create Jotform forms and graded quizzes from a description or a file. Find an existing form, preview it, edit fields or notifications, and get a share link or embed code. Review responses, compare answers, and export selected submissions to CSV or Excel. Connect your Jotform account to work with forms you can access.",
   "author": {
     "name": "Jotform Inc.",
