@@ -24,7 +24,7 @@ For claude.ai and Cowork, follow the [Claude plugins guide](https://github.com/j
 | Part | What it does |
 | --- | --- |
 | `jotform` connection | Connects to `https://mcp.jotform.com/mcp-app`. |
-| [Skills](skills/) | `create-form`, `edit-form`, `display-form`, `share-form`, `submit-form`, `list-forms`, `list-submissions`, `analyze-submissions`, `use-a-file`, `send-feedback`. |
+| [Skills](skills/) | `create-form`, `edit-form`, `display-form`, `share-form`, `submit-form`, `list-forms`, `list-submissions`, `analyze-submissions`, `use-a-file`. |
 
 ## Your data
 
