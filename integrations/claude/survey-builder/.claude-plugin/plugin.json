@@ -1,0 +1,18 @@
+{
+  "name": "survey-builder",
+  "displayName": "Survey Builder",
+  "version": "0.1.0",
+  "description": "Create, edit and share Jotform surveys, manage response collection and explore permitted replies. Connect your Jotform account to work with forms you can access.",
+  "author": {
+    "name": "Jotform Inc.",
+    "url": "https://www.jotform.com"
+  },
+  "homepage": "https://www.jotform.com",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://www.jotform.com/developers/mcp/",
+  "supportUrl": "https://www.jotform.com/answers/",
+  "privacyPolicyUrl": "https://www.jotform.com/privacy/",
+  "termsOfServiceUrl": "https://www.jotform.com/terms/",
+  "repository": "https://github.com/jotform/mcp-server",
+  "license": "MIT"
+}

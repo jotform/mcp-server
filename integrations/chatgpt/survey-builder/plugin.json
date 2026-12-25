@@ -1,0 +1,90 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "survey-builder",
+  "version": "0.1.0",
+  "description": "Create, edit and share Jotform surveys, manage response collection and explore permitted replies. Connect your Jotform account to work with forms you can access.",
+  "author": {
+    "name": "Jotform Inc.",
+    "url": "https://www.jotform.com"
+  },
+  "homepage": "https://www.jotform.com",
+  "repository": "https://github.com/jotform/mcp-server",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Survey Builder",
+        "shortDescription": "Build surveys and view results",
+        "longDescription": "Create, edit and share Jotform surveys, manage response collection and explore permitted replies. Connect your Jotform account to work with forms you can access.",
+        "developerName": "Jotform Inc.",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive",
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://www.jotform.com/chatgpt/",
+        "privacyPolicyURL": "https://www.jotform.com/privacy/",
+        "termsOfServiceURL": "https://www.jotform.com/terms/",
+        "supportURL": "https://www.jotform.com/answers/",
+        "defaultPrompt": [
+          "Make a three-question guest survey for Juniper House.",
+          "Make the second question optional and use sage green.",
+          "What should we improve first based on the replies?"
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Create a guest survey in a connected test account.",
+              "prompt": "Create a survey called Juniper House Stay with just three optional questions. Ask for a 1–5 satisfaction rating, the part of the stay most in need of improvement, and a comment.",
+              "tools_triggered": "create_survey",
+              "expected_behavior": "Call create_survey once with the requested title and three optional questions. Include labels at both ends of the rating scale. Report the saved title, question count and collection state from the response."
+            },
+            {
+              "description": "Find a survey by title. First create a survey named Cedar Workshop Feedback in the test account, then start a new chat.",
+              "prompt": "Find my surveys with Cedar Workshop in the title.",
+              "tools_triggered": "search",
+              "expected_behavior": "Use search with product_type [\"ALL\"], title_filter containing Cedar and Workshop, and limit 20. List Cedar Workshop Feedback and any other matching titles from the results without editing them."
+            },
+            {
+              "description": "Preview a selected survey. First create a two-question survey titled Orchard Visit in this chat.",
+              "prompt": "Show me a preview of the Orchard Visit survey we just made. Leave it as it is.",
+              "tools_triggered": "show_survey",
+              "expected_behavior": "Call show_survey with the returned form_id and view preview. Show the saved preview or summarize the title, first question, count and collection state. Make no changes."
+            },
+            {
+              "description": "Edit one field. First create a survey called Studio Class with a required rating followed by a required comment in this chat.",
+              "prompt": "Make the second question on the Studio Class survey optional. Keep everything else the same.",
+              "tools_triggered": "edit_survey",
+              "expected_behavior": "Use edit_survey on the selected form_id with position 2 and flag false. Verify the comment is optional and the rating remains required in the returned questions. Report the saved change without publishing."
+            },
+            {
+              "description": "Check the empty results state. First create a new survey called Maple Cafe Visit in this chat and leave it without submissions.",
+              "prompt": "What do the responses to Maple Cafe Visit tell us so far? Look at all dates.",
+              "tools_triggered": "survey_results",
+              "expected_behavior": "Call survey_results once with the selected form_id, detail overview, first page and empty date bounds. If the returned count is zero, explain that there are no responses to analyze. Do not invent feedback or interpret an error as zero."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Email distribution is unsupported. Explain that invitations cannot be sent and offer to draft an email. Do not call any survey tools or claim delivery.",
+              "prompt": "Email an invitation to everyone on my mailing list for the Juniper House survey."
+            },
+            {
+              "description": "Automated scheduling is unsupported. Explain that a future reopening cannot be scheduled. Do not call any survey tools or reopen collection now.",
+              "prompt": "Schedule my workshop survey to reopen next Monday at 9 a.m."
+            },
+            {
+              "description": "Creating respondent submissions is unsupported. Explain the limitation and offer sample answers in chat. Do not call any survey tools or claim to have submitted responses.",
+              "prompt": "Submit five fictional responses to my cafe survey so I can test the results page."
+            }
+          ]
+        }
+      }
+    }
+  }
+}
