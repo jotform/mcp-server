@@ -19,6 +19,11 @@
       "name": "jotform-apps",
       "source": "./integrations/claude/jotform-apps",
       "description": "Build client portals and event apps. Add your existing forms to an app."
+    },
+    {
+      "name": "survey-builder",
+      "source": "./integrations/claude/survey-builder",
+      "description": "Create, edit and share Jotform surveys, manage response collection and explore permitted replies. Connect your Jotform account to work with forms you can access."
     }
   ]
 }
