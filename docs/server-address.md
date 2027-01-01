@@ -58,6 +58,23 @@ Or add this to `.vscode/mcp.json`. If the file already has `servers`, add only t
 }
 ```
 
+## Agent Foundation (a13n)
+
+Jotform is listed as a built-in remote MCP preset in [Agent Foundation (`a13n`)](https://a13n.dev/integrations/#jotform). In **Harness UI**, save the following YAML configuration and complete Jotform OAuth sign-in:
+
+```yaml
+schema_version: "2"
+kind: mcp_server
+id: mcp-jotform
+name: Jotform
+transport:
+  url: https://mcp.jotform.com
+  oauth:
+    registration: dcr
+```
+
+In **Service Console**, add `https://mcp.jotform.com` as a remote HTTP MCP server with OAuth. The [a13n preset](https://a13n.dev/integrations/#jotform) uses the Forms app endpoint (`https://mcp.jotform.com/mcp-app`) for previews and tables in clients that support MCP Apps.
+
 ## Any other MCP tool
 
 Add `https://mcp.jotform.com` as a remote HTTP MCP server. Sign in to Jotform when the tool asks.
