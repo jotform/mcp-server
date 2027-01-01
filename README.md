@@ -13,7 +13,7 @@ There are four ways to connect. Pick the one that matches your AI tool.
 | Install a plugin | Claude Code, claude.ai, Cowork | Forms, Sign, and Apps | [Claude plugins](docs/claude-plugins.md) |
 | Install an extension | Gemini CLI | Forms | [Gemini extension](docs/gemini-extension.md) |
 | Connect from the app directory | ChatGPT, claude.ai | Forms | [App directory](docs/app-directory.md) |
-| Add the server address | Codex, Cursor, VS Code, any MCP tool | Forms | [Server address](docs/server-address.md) |
+| Add the server address | Codex, Cursor, VS Code, Agent Foundation (a13n), any MCP tool | Forms | [Server address](docs/server-address.md) |
 
 "Forms" means your forms and their responses.
 
